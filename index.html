@@ -3,14 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111827">
-    <title>測試架</title>
+    <meta name="theme-color" content="#500d18">
+    <meta name="description" content="翻開新春賀卡，收下滿滿的好運與祝福。">
+    <title>新春如意・祝福賀卡</title>
     <style>
       :root {
         color-scheme: dark;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #111827;
-        color: #e5e7eb;
+        font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+        color: #fff3d4;
+        background: #500d18;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --gold: #f3d28a;
+        --gold-bright: #ffe8ad;
+        --red: #861d2a;
       }
 
       * {
@@ -18,61 +25,534 @@
       }
 
       body {
+        min-width: 320px;
         min-height: 100vh;
         margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
+        overflow-x: hidden;
+        background:
+          radial-gradient(ellipse at 75% 46%, rgb(167 46 48 / 38%), transparent 36rem),
+          radial-gradient(ellipse at 12% 90%, rgb(112 24 33 / 55%), transparent 30rem),
+          linear-gradient(135deg, #360b15 0%, #65111e 52%, #3b0a15 100%);
       }
 
-      main {
-        width: min(100%, 42rem);
-        padding: 2rem;
-        border: 1px solid #374151;
-        border-radius: 1rem;
-        background: #1f2937;
-        box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 25%);
+      body::before,
+      body::after {
+        position: fixed;
+        z-index: 0;
+        width: 25rem;
+        height: 25rem;
+        border: 1px solid rgb(243 210 138 / 10%);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
       }
 
-      h1 {
-        margin: 0 0 0.75rem;
-        font-size: clamp(1.75rem, 5vw, 2.5rem);
+      body::before {
+        top: -15rem;
+        right: -9rem;
+        box-shadow: 0 0 0 2.5rem rgb(243 210 138 / 3%), 0 0 0 5rem rgb(243 210 138 / 2%);
       }
 
-      p {
-        color: #9ca3af;
-        line-height: 1.6;
+      body::after {
+        bottom: -19rem;
+        left: -12rem;
+        width: 32rem;
+        height: 32rem;
+        box-shadow: 0 0 0 3rem rgb(243 210 138 / 3%), 0 0 0 6rem rgb(243 210 138 / 2%);
       }
 
       button {
-        margin-top: 1rem;
-        padding: 0.7rem 1rem;
-        border: 0;
-        border-radius: 0.5rem;
-        background: #6366f1;
-        color: white;
+        color: inherit;
         font: inherit;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        min-height: 100vh;
+        flex-direction: column;
+        padding: 2rem clamp(1.25rem, 5vw, 5rem) 1.5rem;
+      }
+
+      .topbar,
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--gold-bright);
+        font-size: 0.9rem;
+        letter-spacing: 0.16em;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 2.5rem;
+        height: 2.5rem;
+        place-items: center;
+        border: 1px solid rgb(243 210 138 / 65%);
+        border-radius: 50%;
+        color: var(--gold-bright);
+        font-size: 1.2rem;
+      }
+
+      .edition {
+        color: rgb(255 243 212 / 58%);
+        font-family: system-ui, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.2em;
+      }
+
+      .content {
+        display: grid;
+        width: min(100%, 70rem);
+        flex: 1;
+        grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.95fr);
+        align-items: center;
+        gap: clamp(2rem, 7vw, 7rem);
+        margin: 0 auto;
+        padding: 3rem 0;
+      }
+
+      .intro {
+        max-width: 34rem;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0 0 1.5rem;
+        color: var(--gold);
+        font-family: system-ui, sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.28em;
+      }
+
+      .eyebrow::before {
+        width: 2rem;
+        height: 1px;
+        background: var(--gold);
+        content: "";
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(3.2rem, 7vw, 6.4rem);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: 1.18;
+      }
+
+      h1 span {
+        display: block;
+        color: var(--gold-bright);
+      }
+
+      .intro-copy {
+        max-width: 25rem;
+        margin: 1.5rem 0 0;
+        color: rgb(255 243 212 / 68%);
+        font-size: 1rem;
+        letter-spacing: 0.06em;
+        line-height: 2;
+      }
+
+      .greeting-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin: 2rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .greeting-list li {
+        padding: 0.45rem 0.85rem;
+        border: 1px solid rgb(243 210 138 / 28%);
+        border-radius: 99px;
+        color: rgb(255 243 212 / 78%);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+      }
+
+      .card-area {
+        display: grid;
+        justify-items: center;
+        perspective: 1400px;
+      }
+
+      .card-scene {
+        position: relative;
+        width: min(100%, 25rem);
+        aspect-ratio: 0.76;
+        transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+        transform-style: preserve-3d;
+        transition: transform 180ms ease-out;
+      }
+
+      .card-scene::before {
+        position: absolute;
+        z-index: -1;
+        inset: 12% 9% -5%;
+        border-radius: 50%;
+        background: rgb(15 4 8 / 55%);
+        content: "";
+        filter: blur(2.5rem);
+        transform: translateZ(-5rem);
+      }
+
+      .card {
+        position: absolute;
+        inset: 0;
         cursor: pointer;
+        transform-style: preserve-3d;
+        transition: transform 850ms cubic-bezier(0.2, 0.75, 0.25, 1);
       }
 
-      button:hover {
-        background: #4f46e5;
+      .card.is-flipped {
+        transform: rotateY(180deg);
       }
 
-      button:focus-visible {
-        outline: 3px solid #a5b4fc;
-        outline-offset: 3px;
+      .card-face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        overflow: hidden;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        border: 1px solid rgb(255 232 173 / 72%);
+        border-radius: 1.15rem;
+        backface-visibility: hidden;
+        background:
+          radial-gradient(ellipse at 50% 34%, rgb(232 105 73 / 35%), transparent 45%),
+          linear-gradient(145deg, #a92c36 0%, #781825 45%, #4f101c 100%);
+        box-shadow:
+          inset 0 0 0 0.45rem #791a26,
+          inset 0 0 0 0.52rem rgb(255 232 173 / 65%),
+          inset 0 0 3rem rgb(36 4 11 / 35%),
+          0 2rem 4rem rgb(18 2 7 / 42%);
+        text-align: center;
+      }
+
+      .card-face::before,
+      .card-face::after {
+        position: absolute;
+        width: 1rem;
+        height: 1rem;
+        border: 1px solid var(--gold);
+        content: "";
+        transform: rotate(45deg);
+      }
+
+      .card-face::before {
+        top: 1.4rem;
+        left: 1.4rem;
+      }
+
+      .card-face::after {
+        right: 1.4rem;
+        bottom: 1.4rem;
+      }
+
+      .card-back {
+        transform: rotateY(180deg);
+        background:
+          radial-gradient(ellipse at 50% 28%, rgb(232 105 73 / 30%), transparent 48%),
+          linear-gradient(155deg, #8b202b, #4c0e1a 82%);
+      }
+
+      .card-topline {
+        position: absolute;
+        top: 2rem;
+        color: var(--gold);
+        font-family: system-ui, sans-serif;
+        font-size: 0.6rem;
+        letter-spacing: 0.32em;
+      }
+
+      .seal {
+        display: grid;
+        width: 6.2rem;
+        height: 6.2rem;
+        place-items: center;
+        margin-bottom: 1.4rem;
+        border: 1px solid var(--gold-bright);
+        border-radius: 50%;
+        color: var(--gold-bright);
+        font-size: 3.2rem;
+        line-height: 1;
+        box-shadow: 0 0 0 0.45rem rgb(243 210 138 / 9%), 0 0 2rem rgb(255 213 134 / 14%);
+      }
+
+      .card-title {
+        margin: 0;
+        color: #fff1d2;
+        font-size: clamp(2.4rem, 5vw, 3.4rem);
+        font-weight: 600;
+        letter-spacing: 0.18em;
+      }
+
+      .card-subtitle {
+        margin: 0.75rem 0 0;
+        color: var(--gold);
+        font-size: 0.9rem;
+        letter-spacing: 0.3em;
+      }
+
+      .card-bottomline {
+        position: absolute;
+        bottom: 2rem;
+        color: rgb(255 243 212 / 62%);
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+      }
+
+      .back-heading {
+        margin: 0 0 1rem;
+        color: var(--gold-bright);
+        font-size: 2.2rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+      }
+
+      .back-copy {
+        max-width: 17rem;
+        margin: 0;
+        color: rgb(255 243 212 / 84%);
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+        line-height: 2.2;
+      }
+
+      .back-signature {
+        margin: 2rem 0 0;
+        color: var(--gold);
+        font-size: 0.8rem;
+        letter-spacing: 0.16em;
+      }
+
+      .flip-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 2rem;
+        padding: 0.85rem 1.35rem;
+        border: 1px solid rgb(243 210 138 / 58%);
+        border-radius: 99px;
+        background: rgb(71 9 19 / 45%);
+        color: var(--gold-bright);
+        cursor: pointer;
+        font-size: 0.85rem;
+        letter-spacing: 0.12em;
+        transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+      }
+
+      .flip-button:hover {
+        transform: translateY(-2px);
+        border-color: var(--gold-bright);
+        background: rgb(105 17 30 / 75%);
+      }
+
+      .flip-button:focus-visible {
+        outline: 2px solid var(--gold-bright);
+        outline-offset: 4px;
+      }
+
+      .flip-icon {
+        font-family: system-ui, sans-serif;
+        font-size: 1rem;
+        transition: transform 350ms ease;
+      }
+
+      .flip-button[aria-pressed="true"] .flip-icon {
+        transform: rotate(180deg);
+      }
+
+      .footer {
+        color: rgb(255 243 212 / 48%);
+        font-family: system-ui, sans-serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.16em;
+      }
+
+      .footer-ornament {
+        color: var(--gold);
+        letter-spacing: 0.5em;
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding-top: 1.25rem;
+        }
+
+        .edition {
+          font-size: 0.58rem;
+        }
+
+        .content {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+          padding: 3.5rem 0;
+        }
+
+        .intro {
+          text-align: center;
+        }
+
+        .eyebrow {
+          justify-content: center;
+        }
+
+        .intro-copy {
+          margin-right: auto;
+          margin-left: auto;
+        }
+
+        .greeting-list {
+          justify-content: center;
+        }
+
+        .card-scene {
+          width: min(76vw, 22rem);
+        }
+
+        .footer {
+          gap: 1rem;
+          font-size: 0.55rem;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .brand {
+          font-size: 0.75rem;
+        }
+
+        .card-face {
+          padding: 1.5rem;
+        }
+
+        .seal {
+          width: 5rem;
+          height: 5rem;
+          font-size: 2.6rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .card-scene {
+          transform: none !important;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>測試架網站</h1>
-      <p>這是一個簡單的深色測試頁，可以從這裡開始新增及測試網頁內容。</p>
-      <button type="button" onclick="document.querySelector('#message').textContent = '按鈕運作正常！'">
-        測試按鈕
-      </button>
-      <p id="message" aria-live="polite"></p>
-    </main>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">春</span>
+          <span>新春賀卡</span>
+        </div>
+        <span class="edition">A WISH FOR THE NEW YEAR</span>
+      </header>
+
+      <main class="content">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">新歲啟封・好運登場</p>
+          <h1 id="page-title">把好運<span>翻開。</span></h1>
+          <p class="intro-copy">
+            新的一年，願每個日常都有值得期待的好事。
+            翻開賀卡，收下專屬於你的新春祝福。
+          </p>
+          <ul class="greeting-list" aria-label="新春祝福">
+            <li>平安喜樂</li>
+            <li>歲歲安康</li>
+            <li>心想事成</li>
+          </ul>
+        </section>
+
+        <section class="card-area" aria-label="互動新春賀卡">
+          <div class="card-scene" id="card-scene">
+            <article class="card" id="greeting-card" aria-label="新春祝福卡片">
+              <div class="card-face card-front">
+                <span class="card-topline">A LITTLE LUCK FOR YOU</span>
+                <span class="seal" aria-hidden="true">福</span>
+                <h2 class="card-title">新春快樂</h2>
+                <p class="card-subtitle">萬事順心・好運常在</p>
+                <span class="card-bottomline">願好事，如約而至</span>
+              </div>
+              <div class="card-face card-back">
+                <span class="card-topline">WITH LOVE &amp; LUCK</span>
+                <h2 class="back-heading">新年如意</h2>
+                <p class="back-copy">
+                  願你所行皆坦途，<br>
+                  所遇皆美好，<br>
+                  平安喜樂，年年有餘。
+                </p>
+                <p class="back-signature">把祝福送給最好的你</p>
+                <span class="card-bottomline">新的一年，閃閃發光</span>
+              </div>
+            </article>
+          </div>
+          <button class="flip-button" id="flip-button" type="button" aria-pressed="false">
+            <span class="flip-label">翻開祝福</span>
+            <span class="flip-icon" aria-hidden="true">↻</span>
+          </button>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>願新年，勝舊年</span>
+        <span class="footer-ornament" aria-hidden="true">✦ ✧ ✦</span>
+        <span>新春快樂・萬事如意</span>
+      </footer>
+    </div>
+
+    <script>
+      const card = document.querySelector("#greeting-card");
+      const scene = document.querySelector("#card-scene");
+      const flipButton = document.querySelector("#flip-button");
+      const flipLabel = flipButton.querySelector(".flip-label");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function flipCard() {
+        const isFlipped = card.classList.toggle("is-flipped");
+        flipButton.setAttribute("aria-pressed", String(isFlipped));
+        flipLabel.textContent = isFlipped ? "收起祝福" : "翻開祝福";
+      }
+
+      flipButton.addEventListener("click", flipCard);
+      card.addEventListener("click", flipCard);
+
+      scene.addEventListener("pointermove", (event) => {
+        if (reducedMotion.matches || event.pointerType !== "mouse") return;
+
+        const bounds = scene.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        scene.style.setProperty("--tilt-x", `${(0.5 - y) * 9}deg`);
+        scene.style.setProperty("--tilt-y", `${(x - 0.5) * 11}deg`);
+      });
+
+      scene.addEventListener("pointerleave", () => {
+        scene.style.setProperty("--tilt-x", "0deg");
+        scene.style.setProperty("--tilt-y", "0deg");
+      });
+    </script>
   </body>
 </html>
