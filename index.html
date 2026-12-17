@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>測試架</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #111827;
+        color: #e5e7eb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 2rem;
+      }
+
+      main {
+        width: min(100%, 42rem);
+        padding: 2rem;
+        border: 1px solid #374151;
+        border-radius: 1rem;
+        background: #1f2937;
+        box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 25%);
+      }
+
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+      }
+
+      p {
+        color: #9ca3af;
+        line-height: 1.6;
+      }
+
+      button {
+        margin-top: 1rem;
+        padding: 0.7rem 1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #6366f1;
+        color: white;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #4f46e5;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #a5b4fc;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>測試架網站</h1>
+      <p>這是一個簡單的深色測試頁，可以從這裡開始新增及測試網頁內容。</p>
+      <button type="button" onclick="document.querySelector('#message').textContent = '按鈕運作正常！'">
+        測試按鈕
+      </button>
+      <p id="message" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
